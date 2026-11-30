@@ -83,17 +83,9 @@ export default function Testimonials() {
   return (
     <section className="section-dark py-12 lg:py-24 px-5 sm:px-6">
       <div className="max-w-6xl mx-auto">
-        <p className="font-serif font-light text-secondary/50 text-[0.7rem] sm:text-xs tracking-[0.25em] uppercase text-center mb-3 lg:mb-4 lg:text-sm">
-          Depoimentos
-        </p>
-
-        <h2 className="font-serif font-bold text-secondary text-xl sm:text-2xl lg:text-[2.9rem] leading-snug text-balance text-center max-w-3xl mx-auto mb-3 lg:mb-5">
-          Quem participa,{" "}
-          <em className="text-accent not-italic">não volta atrás</em>.
-        </h2>
-        <p className="font-serif font-light text-secondary/60 text-sm lg:text-lg text-center mb-8 lg:mb-14">
+        <h2 className="font-serif font-bold text-secondary text-xl sm:text-2xl lg:text-[2.4rem] leading-snug text-balance text-center max-w-3xl mx-auto mb-8 lg:mb-14">
           Por isso que recebemos diversos depoimentos das pessoas que participam:
-        </p>
+        </h2>
 
         {/* Mobile: um embaixo do outro. Desktop: mural em 3 colunas. */}
         <div className="flex flex-col gap-4 lg:grid lg:grid-cols-3 lg:gap-6 lg:items-start">

@@ -1,9 +1,9 @@
 import { Check } from "lucide-react";
 
 const steps = [
-  { n: "01", label: "Grandes Síndromes", status: "Concluído", state: "done" },
-  { n: "02", label: "Upgrade Vital", status: "Em andamento", state: "current" },
-  { n: "03", label: "Acesso Completo", status: "Aguardando", state: "next" },
+  { n: "01", label: "Passo 1: Grandes Síndromes", status: "Concluído", state: "done" },
+  { n: "02", label: "Passo 2: Upgrade Vital", status: "Em andamento...", state: "current" },
+  { n: "03", label: "Passo 3: Acesso Completo", status: "", state: "next" },
 ] as const;
 
 /** Trilho de 3 segmentos: cheio, em andamento (com brilho) e vazio. */
@@ -23,26 +23,13 @@ function Track() {
 export default function ProgressSteps() {
   return (
     <header className="sticky top-0 z-50 border-b border-accent/15 bg-primary/90 backdrop-blur-xl">
-      <div className="mx-auto max-w-3xl px-5 pt-3 pb-3 sm:pt-4 sm:pb-3.5">
-        {/* Mobile: resumo compacto */}
-        <div className="mb-2.5 flex items-baseline justify-between sm:hidden">
-          <p className="font-serif font-bold text-[0.62rem] tracking-[0.2em] uppercase text-accent">
-            Passo 2 de 3
-          </p>
-          <p className="font-serif font-light text-xs text-secondary/80">
-            Upgrade Vital
-            <span className="text-secondary/40"> · em andamento</span>
-          </p>
-        </div>
-
+      <div className="mx-auto max-w-3xl px-4 pt-3 pb-3 sm:px-5 sm:pt-4 sm:pb-3.5">
         <Track />
-
-        {/* Desktop: etapas rotuladas */}
-        <ol className="mt-3 hidden sm:grid grid-cols-3 gap-1.5">
+        <ol className="mt-2.5 grid grid-cols-3 gap-1.5 sm:mt-3">
           {steps.map((s) => (
-            <li key={s.n} className="flex items-center gap-2.5">
+            <li key={s.n} className="flex items-start gap-2.5">
               <span
-                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[0.6rem] font-serif font-bold ${
+                className={`hidden h-6 w-6 shrink-0 items-center justify-center rounded-full text-[0.6rem] font-serif font-bold sm:flex ${
                   s.state === "done"
                     ? "bg-accent text-primary"
                     : s.state === "current"
@@ -54,19 +41,17 @@ export default function ProgressSteps() {
               </span>
               <span className="flex flex-col leading-tight">
                 <span
-                  className={`font-serif font-bold text-xs ${
+                  className={`font-serif font-bold text-[0.62rem] sm:text-xs ${
                     s.state === "next" ? "text-secondary/40" : "text-secondary"
                   }`}
                 >
                   {s.label}
                 </span>
-                <span
-                  className={`font-serif font-light text-[0.62rem] tracking-[0.14em] uppercase ${
-                    s.state === "next" ? "text-secondary/30" : "text-accent"
-                  }`}
-                >
-                  {s.status}
-                </span>
+                {s.status && (
+                  <span className="mt-0.5 font-serif font-light text-[0.55rem] tracking-[0.08em] uppercase text-accent sm:text-[0.62rem] sm:tracking-[0.14em]">
+                    {s.status}
+                  </span>
+                )}
               </span>
             </li>
           ))}
