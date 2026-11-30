@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { OFFER } from "@/lib/offer";
 
 export default function StickyBuyBar() {
   const [visible, setVisible] = useState(false);
@@ -38,13 +39,13 @@ export default function StickyBuyBar() {
     >
       <div className="w-full max-w-xs sm:max-w-none sm:w-auto flex items-center gap-4 bg-primary border border-accent/20 rounded-full shadow-xl shadow-black/30 px-3 py-2 lg:px-6 lg:py-3">
         <span className="hidden sm:block font-serif font-light text-secondary/70 text-sm lg:text-base whitespace-nowrap">
-          Não perca seu cashback de 150%.
+          Não perca seu cashback de {OFFER.cashback}.
         </span>
         <a
           href="#preco"
           className="w-full sm:w-auto text-center bg-accent text-primary font-bold text-[9px] tracking-[0.1em] uppercase px-3 py-2.5 sm:py-2.5 rounded-full active:bg-accent/90 transition-colors lg:text-xs lg:tracking-[0.18em] lg:px-7 lg:py-3 whitespace-nowrap lg:hover:bg-accent/90"
         >
-          Quero meu cashback de 150%
+          Quero meu cashback de {OFFER.cashback}
         </a>
       </div>
     </div>
