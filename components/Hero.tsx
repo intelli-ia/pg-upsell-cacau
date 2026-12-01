@@ -31,11 +31,11 @@ export default function Hero() {
         </h2>
       </div>
 
-      {/* Pergunta → resposta */}
-      <div className="mx-auto mt-12 max-w-6xl px-5 lg:mt-20 lg:px-8">
-        <div className="grid grid-cols-1 overflow-hidden rounded-3xl border border-secondary/10 bg-secondary/[0.03] lg:grid-cols-[1.2fr_1fr] [&>*]:min-w-0">
+      {/* Pergunta → resposta (empilhadas: a leitura segue sempre de cima pra baixo) */}
+      <div className="mx-auto mt-12 max-w-3xl px-5 lg:mt-20 lg:px-8">
+        <div className="overflow-hidden rounded-3xl border border-secondary/10 bg-secondary/[0.03]">
           {/* Pergunta */}
-          <div className="flex flex-col items-center gap-5 px-6 py-9 text-center sm:px-10 lg:items-start lg:gap-7 lg:px-14 lg:py-14 lg:text-left">
+          <div className="flex flex-col items-center gap-5 px-6 py-9 text-center sm:px-10 lg:gap-7 lg:px-14 lg:py-14">
             <p className="font-serif text-[0.85rem] font-light leading-relaxed text-pretty text-secondary/60 lg:text-base">
               Parabéns pela sua decisão. O Grandes Síndromes vai te dar as gavetas que você precisa. Mas, deixa eu
               te fazer uma pergunta sincera:
@@ -51,7 +51,7 @@ export default function Hero() {
           </div>
 
           {/* Resposta */}
-          <div className="flex flex-col items-center justify-center border-t border-accent/25 bg-gradient-to-br from-accent/[0.16] via-accent/[0.06] to-transparent px-6 py-9 text-center sm:px-10 lg:border-l lg:border-t-0 lg:px-10 lg:py-14">
+          <div className="flex flex-col items-center border-t border-accent/25 bg-gradient-to-b from-accent/[0.16] via-accent/[0.06] to-transparent px-6 py-9 text-center sm:px-10 lg:px-14 lg:py-12">
             <p className="font-serif text-lg font-light leading-snug text-balance text-secondary/90 lg:text-2xl">
               Eis aí o Curso Online de Raciocínio Clínico, o{" "}
               <span className="mt-2 block bg-gradient-to-b from-[#ffd36b] via-accent to-[#b97a06] bg-clip-text pr-3 text-[4rem] font-black italic leading-none tracking-wide text-transparent lg:text-[5.5rem]">

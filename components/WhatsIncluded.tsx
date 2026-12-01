@@ -38,11 +38,10 @@ export default function WhatsIncluded() {
         <div className="w-10 h-px bg-accent mx-auto mt-5 lg:mt-6 lg:w-12" />
       </div>
 
-      <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-6 mb-8 lg:mb-14">
-        {items.map((item, i) => (
+      <div className="max-w-2xl mx-auto flex flex-col gap-4 lg:gap-6 mb-8 lg:mb-14">
+        {items.map((item) => (
           <Reveal
             key={item.title}
-            delay={(i % 2) * 0.1}
             className="rounded-2xl border border-primary/10 bg-white/60 shadow-lg shadow-primary/5 p-4 lg:p-6 flex flex-col gap-3 text-left"
           >
             <div className="relative aspect-video bg-primary overflow-hidden rounded-xl mb-1">
@@ -50,7 +49,7 @@ export default function WhatsIncluded() {
                 src={item.image}
                 alt={item.title}
                 fill
-                sizes="(min-width:640px) 40vw, 90vw"
+                sizes="(min-width:720px) 624px, 90vw"
                 className="object-cover"
               />
             </div>
