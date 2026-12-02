@@ -4,11 +4,11 @@ import Reveal from "@/components/Reveal";
 
 const slides = [
   { src: "/corc/corcs.webp", alt: "CORC 44: caso clínico de mialgia e fraqueza muscular" },
-  { src: "/aulas-capas/capa-1.webp", alt: "Capa de aula do CORC" },
-  { src: "/aulas-capas/capa-2.webp", alt: "Capa de aula do CORC" },
-  { src: "/aulas-capas/capa-3.webp", alt: "Capa de aula do CORC" },
-  { src: "/aulas-capas/capa-4.webp", alt: "Capa de aula do CORC" },
-  { src: "/aulas-capas/capa-5.webp", alt: "Capa de aula do CORC" },
+  { src: "/aulas-capas/capa-1.webp", alt: "CORC 30: comentando as questões da prova" },
+  { src: "/aulas-capas/capa-2.webp", alt: "CORC 38: mulher, 56 anos, com hiperpigmentação e alterações de marcha" },
+  { src: "/aulas-capas/capa-3.webp", alt: "CORC 45: mulher, 32 anos, com sinusite e edema periorbitário" },
+  { src: "/aulas-capas/capa-4.webp", alt: "CORC 52: homem, 46 anos, com dor abdominal e xantelasma" },
+  { src: "/aulas-capas/capa-5.webp", alt: "CORC 31: homem, 40 anos, com lombalgia e paraplegia" },
 ];
 
 export default function Manifesto() {

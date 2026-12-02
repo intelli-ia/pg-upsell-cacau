@@ -1,4 +1,4 @@
-import ProgressSteps from "@/components/ProgressSteps";
+import UrgencyBanner from "@/components/UrgencyBanner";
 import Hero from "@/components/Hero";
 import Manifesto from "@/components/Manifesto";
 import Testimonials from "@/components/Testimonials";
@@ -10,7 +10,7 @@ import StickyBuyBar from "@/components/StickyBuyBar";
 export default function Home() {
   return (
     <>
-      <ProgressSteps />
+      <UrgencyBanner />
       <main>
         <Hero />
         <div id="hero-end-sentinel" />

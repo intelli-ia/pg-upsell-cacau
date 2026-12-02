@@ -66,8 +66,10 @@ export default function Summary() {
                   </a>
                 </Button>
                 <a
-                  href="#"
-                  className="text-center font-serif font-light text-secondary/45 text-xs lg:text-sm underline underline-offset-4 hover:text-secondary/70 transition-colors"
+                  href={OFFER.declineUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="text-center font-serif font-normal text-secondary/75 text-[0.8rem] lg:text-base underline underline-offset-4 decoration-secondary/40 hover:text-secondary transition-colors"
                 >
                   Prefiro perder o cashback
                 </a>

@@ -3,7 +3,7 @@ import Image from "next/image";
 type Depoimento = {
   autor: string;
   subtitulo?: string;
-  texto: string[];
+  texto?: string[];
   imagem?: { src: string; alt: string };
 };
 
@@ -71,13 +71,17 @@ const depoimentos: Depoimento[] = [
   },
 ];
 
-const byName = (n: string) => depoimentos.find((d) => d.autor.startsWith(n))!;
-// Três colunas equilibradas no desktop; no celular seguem em fila única.
-const colunas = [
-  ["Alfredo", "Nathalie", "Flávia"],
-  ["Rayssa", "Marllus"],
-  ["Murilo", "Rosenbert", "Jener"],
-].map((c) => c.map(byName));
+const printAluno: Depoimento = {
+  autor: "Aluno do CORC",
+  subtitulo: "Mensagem após a prova",
+  imagem: { src: "/corc/depoimento-penfigo.webp", alt: "Mensagem de aluno: a questão cobrou exatamente o que foi comentado no CORC sobre lesões vesicobolhosas" },
+};
+depoimentos.push(printAluno);
+
+// Ordem de leitura (de cima para baixo, coluna por coluna): intercala cards curtos, longos e com imagem
+// para o mural ficar equilibrado em 1, 2 ou 3 colunas.
+const ordem = ["Alfredo", "Rayssa", "Jener", "Nathalie", "Aluno", "Rosenbert", "Marllus", "Flávia", "Murilo"];
+const mural = ordem.map((n) => depoimentos.find((d) => d.autor.startsWith(n))!);
 
 export default function Testimonials() {
   return (
@@ -87,14 +91,12 @@ export default function Testimonials() {
           Por isso que recebemos diversos depoimentos das pessoas que participam:
         </h2>
 
-        {/* Mobile: um embaixo do outro. Desktop: mural em 3 colunas. */}
-        <div className="flex flex-col gap-4 lg:grid lg:grid-cols-3 lg:gap-6 lg:items-start">
-          {colunas.map((col, ci) => (
-            <div key={ci} className="contents lg:flex lg:flex-col lg:gap-6">
-          {col.map((d) => (
+        {/* Mural em colunas: 1 no celular, 2 no tablet, 3 no desktop; os cards se encaixam sem buracos. */}
+        <div className="columns-1 gap-5 md:columns-2 lg:columns-3 lg:gap-6">
+          {mural.map((d) => (
             <figure
               key={d.autor}
-              className="break-inside-avoid rounded-2xl border border-secondary/15 bg-secondary/[0.03] p-6 lg:p-7 flex flex-col gap-4 shadow-lg shadow-black/20"
+              className="mb-5 w-full break-inside-avoid lg:mb-6 rounded-2xl border border-secondary/15 bg-secondary/[0.03] p-6 lg:p-7 flex flex-col gap-4 shadow-lg shadow-black/20"
             >
               <div className="flex gap-1" aria-hidden>
                 {Array.from({ length: 5 }).map((_, si) => (
@@ -102,7 +104,7 @@ export default function Testimonials() {
                 ))}
               </div>
               <blockquote className="flex flex-col gap-3 font-serif font-light text-secondary/85 text-sm lg:text-base leading-relaxed text-pretty italic">
-                {d.texto.map((p) => (
+                {d.texto?.map((p) => (
                   <p key={p}>&ldquo;{p}&rdquo;</p>
                 ))}
               </blockquote>
@@ -124,8 +126,6 @@ export default function Testimonials() {
                 )}
               </figcaption>
             </figure>
-          ))}
-            </div>
           ))}
         </div>
       </div>
