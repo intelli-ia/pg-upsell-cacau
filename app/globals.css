@@ -4,6 +4,8 @@
   --color-primary: #161616;
   --color-secondary: #fffff2;
   --color-accent: #e59f14;
+  /* Sem isso, "font-serif" cai em ui-serif/Georgia e destoa do corpo (Merriweather). */
+  --font-serif: var(--font-merriweather), Georgia, "Times New Roman", serif;
 }
 
 @media (max-width: 1023px) {

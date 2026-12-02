@@ -2,7 +2,36 @@ import Image from "next/image";
 import Carousel from "@/components/Carousel";
 import Reveal from "@/components/Reveal";
 
+/** Capa "+60 aulas": mesma linguagem das capas do CORC (fundo escuro, tipografia dourada). */
+const capaAulas = (
+  <div
+    role="img"
+    aria-label="Mais de 60 aulas no CORC"
+    className="absolute inset-0 flex flex-col justify-end overflow-hidden bg-[linear-gradient(to_bottom,#262626,#161616_60%)] p-[11%]"
+    style={{ containerType: "inline-size" }}
+  >
+    <div aria-hidden className="absolute inset-x-0 top-0 h-3/5 bg-[radial-gradient(ellipse_at_50%_0%,rgba(229,159,20,0.38),transparent_70%)]" />
+    <div aria-hidden className="absolute inset-0 opacity-[0.06] [background-image:radial-gradient(#fffff2_1px,transparent_1px)] [background-size:14px_14px]" />
+    <div className="relative font-serif text-accent">
+      <p
+        className="bg-gradient-to-b from-[#ffd36b] via-accent to-[#b97a06] bg-clip-text font-black leading-[0.9] tracking-tight text-transparent"
+        style={{ fontSize: "46cqw" }}
+      >
+        +60
+      </p>
+      <p className="mt-[3cqw] font-bold leading-none text-accent" style={{ fontSize: "20cqw" }}>
+        aulas
+      </p>
+      <span className="mt-[8cqw] block h-px w-[14cqw] bg-accent/70" />
+      <p className="mt-[5cqw] font-light uppercase tracking-[0.18em] text-secondary/85" style={{ fontSize: "5.4cqw" }}>
+        CORC
+      </p>
+    </div>
+  </div>
+);
+
 const slides = [
+  { alt: "Mais de 60 aulas no CORC", content: capaAulas },
   { src: "/corc/corcs.webp", alt: "CORC 44: caso clínico de mialgia e fraqueza muscular" },
   { src: "/aulas-capas/capa-1.webp", alt: "CORC 30: comentando as questões da prova" },
   { src: "/aulas-capas/capa-2.webp", alt: "CORC 38: mulher, 56 anos, com hiperpigmentação e alterações de marcha" },

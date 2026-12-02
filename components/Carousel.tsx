@@ -1,11 +1,12 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-export type Slide = { src: string; alt: string };
+export type Slide = { src?: string; alt: string; content?: ReactNode };
 
 const AUTO_MS = 3800;
 
@@ -96,7 +97,7 @@ export default function Carousel({ slides }: { slides: Slide[] }) {
       >
         {slides.map((s, i) => (
           <motion.div
-            key={s.src}
+            key={s.src ?? s.alt}
             initial={reduce ? false : { opacity: 0, y: 48, scale: 0.94 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -104,14 +105,16 @@ export default function Carousel({ slides }: { slides: Slide[] }) {
             whileHover={reduce ? undefined : { y: -10 }}
             className="group snap-start shrink-0 basis-[68%] sm:basis-[40%] lg:basis-[23%] relative aspect-[510/800] rounded-2xl overflow-hidden shadow-xl shadow-black/20 ring-1 ring-primary/10 hover:shadow-2xl hover:shadow-accent/30 hover:ring-accent/50 transition-[box-shadow,--tw-ring-color] duration-500"
           >
-            <Image
-              src={s.src}
-              alt={s.alt}
-              fill
-              draggable={false}
-              sizes="(min-width:1024px) 23vw, 68vw"
-              className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
-            />
+            {s.content ?? (
+              <Image
+                src={s.src!}
+                alt={s.alt}
+                fill
+                draggable={false}
+                sizes="(min-width:1024px) 23vw, 68vw"
+                className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
+              />
+            )}
           </motion.div>
         ))}
       </div>
