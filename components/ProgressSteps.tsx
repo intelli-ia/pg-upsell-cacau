@@ -13,7 +13,7 @@ export default function ProgressSteps() {
       <p className="mx-auto max-w-xl font-serif text-[0.85rem] leading-relaxed text-pretty text-[#ff5a47] lg:max-w-2xl lg:text-base">
         <strong className="font-bold">Sua compra ainda não está completa…</strong>{" "}
         <span className="font-light">
-          Você não vai mais ver essa página, então por favor, ouça com atenção cada palavra, é{" "}
+          Você não vai mais ver essa página, então por favor, leia com atenção cada palavra, é{" "}
         </span>
         <strong className="font-bold">realmente muito importante</strong>
       </p>
